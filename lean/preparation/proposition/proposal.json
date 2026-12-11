@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A prime power is an integer $p^k$ with $p$ prime and $k$ a positive integer.",
+      "id": "dimension",
+      "lean_fragment": "  ∀ (d : ℕ) (hd : 0 < d),\n    (¬ ∃ p k : ℕ, Nat.Prime p ∧ 0 < k ∧ d = p ^ k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the paper's definition, a complete set of mutually unbiased bases is a set of $d(d+1)$ distinct lines in $\\mathbb{C}^d$ whose unit representatives have squared absolute inner product in $\\{0,1/d\\}$ for every pair of distinct lines. Under these conditions the lines automatically form a uniformly weighted quantum state $2$-design, as noted in footnote six of the paper.",
+      "id": "complete-mubs",
+      "lean_fragment": "    let completeMubs : Prop :=\n      ∃ vectors : Fin (d * (d + 1)) → Fin d → ℂ,\n        (∀ a, Finset.univ.sum (fun j : Fin d => Complex.normSq (vectors a j)) = 1) ∧\n        (∀ a b, a ≠ b →\n          let overlap : ℝ := Complex.normSq\n            (Finset.univ.sum fun j : Fin d => star (vectors a j) * vectors b j)\n          overlap ≠ 1 ∧ (overlap = 0 ∨ overlap = 1 / (d : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mathbb{T}=\\mathbb{R}/(2\\pi\\mathbb{Z})$ and $P(\\mathbb{T}^{d})=\\mathbb{T}^{d}/\\{(t,\\ldots,t):t\\in\\mathbb{T}\\}$. Each class has a unique representative with first coordinate zero.",
+      "id": "projective-torus",
+      "lean_fragment": "(∀ x ∈ X, x ⟨0, hd⟩ = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite nonempty set $X$ is a uniformly weighted projective toric $2$-design if the following holds for all $a_1,a_2,b_1,b_2\\in\\{1,\\ldots,d\\}$, with repetitions allowed and double braces denoting multisets.\n$$\n\\frac{1}{|X|}\\sum_{\\phi\\in X}\n  e^{\\mathrm{i}(\\phi_{a_1}+\\phi_{a_2}-\\phi_{b_1}-\\phi_{b_2})}\n=\\begin{cases}\n1 & \\text{if } \\{\\!\\{a_1,a_2\\}\\!\\}=\\{\\!\\{b_1,b_2\\}\\!\\},\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "design-moments",
+      "lean_fragment": "        (∀ a₁ a₂ b₁ b₂ : Fin d,\n          let moment : ℂ := X.sum fun x =>\n            (Real.Angle.toCircle (x a₁ + x a₂ - x b₁ - x b₂) : ℂ)\n          let matching : Prop := (a₁ = b₁ ∧ a₂ = b₂) ∨ (a₁ = b₂ ∧ a₂ = b₁)\n          (matching → moment = (X.card : ℂ)) ∧ (¬ matching → moment = 0)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a uniformly weighted projective toric $2$-design $X$ in $P(\\mathbb{T}^{d})$ with $|X|=d^2$ such that $X$ is not a subgroup of $P(\\mathbb{T}^{d})$.",
+      "id": "design-size-and-subgroup",
+      "lean_fragment": "    let nonSubgroupDesign : Prop :=\n      ∃ X : Finset (Fin d → Real.Angle),\n        X.card = d ^ 2 ∧\n        (∀ x ∈ X, x ⟨0, hd⟩ = 0) ∧\n        (∀ a₁ a₂ b₁ b₂ : Fin d,\n          let moment : ℂ := X.sum fun x =>\n            (Real.Angle.toCircle (x a₁ + x a₂ - x b₁ - x b₂) : ℂ)\n          let matching : Prop := (a₁ = b₁ ∧ a₂ = b₂) ∨ (a₁ = b₂ ∧ a₂ = b₁)\n          (matching → moment = (X.card : ℂ)) ∧ (¬ matching → moment = 0)) ∧\n        ¬ ∃ H : AddSubgroup (Fin d → Real.Angle),\n          (H : Set (Fin d → Real.Angle)) = (X : Set (Fin d → Real.Angle))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $d$ that is not a prime power, a complete set of mutually unbiased bases in $\\mathbb{C}^{d}$ exists if and only if there exists a uniformly weighted projective toric $2$-design $X$ in $P(\\mathbb{T}^{d})$ with $|X|=d^2$ such that $X$ is not a subgroup of $P(\\mathbb{T}^{d})$.",
+      "id": "equivalence",
+      "lean_fragment": "completeMubs ↔ nonSubgroupDesign",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8124460cfc855b6156d84ccc504de5c2dea4e55d",
+  "reading": {
+    "en": {
+      "contribution": "The authors use projective toric designs to express the search for complete sets of mutually unbiased bases. This conjecture asks whether the existence of a design of the specified size outside the subgroup class suffices for a complete set of bases. The published correspondence requires a separate overlap condition on the design.",
+      "credit": "Joseph T. Iosue, T. C. Mooney, Adam Ehrenberg, and Alexey V. Gorshkov proposed this conjecture as a modification of Huangjun Zhu’s conjecture. The earlier correspondence with the overlap condition is due to Iosue, Kunal Sharma, Michael J. Gullans, and Victor V. Albert.",
+      "motivation": "The conjecture asks whether finding a complete set of mutually unbiased bases outside prime-power dimensions is equivalent to finding an equal-weight projective toric design of strength two with exactly the square of the dimension many points whose point set fails to be a subgroup.",
+      "statement": "For every positive integer $d$ that is not a prime power, a complete set of mutually unbiased bases in $\\mathbb{C}^{d}$ exists if and only if there exists a uniformly weighted projective toric $2$-design $X$ in $P(\\mathbb{T}^{d})$ with $|X|=d^2$ such that $X$ is not a subgroup of $P(\\mathbb{T}^{d})$.",
+      "title": "Complete sets of mutually unbiased bases and projective toric designs outside prime-power dimensions"
+    },
+    "zh": {
+      "contribution": "论文用射影环面设计来研究完备互无偏基的存在性。本猜想问，是否仅凭规定点数的非子群设计的存在，就能推出完备互无偏基的存在。论文给出的已有对应还要求设计满足两两重叠条件。",
+      "credit": "Joseph T. Iosue、T. C. Mooney、Adam Ehrenberg 和 Alexey V. Gorshkov 提出这一猜想，作为对朱黄俊猜想的修改。带重叠条件的早期对应由 Iosue、Kunal Sharma、Michael J. Gullans 和 Victor V. Albert 给出。",
+      "motivation": "这条猜想问，在非素数幂维数中，完备互无偏基的存在性是否等价于一种射影环面等权二设计的存在性。所求设计的点数等于维数的平方，且其点集须不构成子群。",
+      "statement": "对每个不是素数幂的正整数 $d$，$\\mathbb{C}^{d}$ 中存在一套完备互无偏基，当且仅当 $P(\\mathbb{T}^{d})$ 中存在等权射影环面 $2$-设计 $X$，满足 $|X|=d^2$，且 $X$ 不是 $P(\\mathbb{T}^{d})$ 的子群。",
+      "title": "非素数幂维数中的完备互无偏基与射影环面设计"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211656-2C49-CompleteMutuallyUnbiasedBasesAndProjectiveToricDesigns",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded and positive prime powers are outside the antecedent. In dimension one the two required distinct projective lines cannot occur, and the required one-point design has only the identity as its support, so both existence assertions fail. The moment test allows repeated indices.",
+    "correspondence": {
+      "conclusion": "For each allowed dimension, a complete set of mutually unbiased bases exists if and only if an equal-weight toric design of strength two with exactly the square of the dimension many points exists and its support fails to be a subgroup.",
+      "correspondence": "Unit vectors represent the complex lines. First-coordinate-zero angle tuples represent the projective phase classes by a group isomorphism, and cardinality times the normalized Haar moment gives the finite sum in Lean.",
+      "definitions": "Definition 4.3 and footnote six identify complete MUBs with a family of distinct lines of the given size and overlap values. Definitions 2.4 and 2.5 and Equation 5 fix the quotient torus and its normalized character moments.",
+      "hypotheses": "The dimension is a positive natural number excluded when it is the positive integral power of a prime. Uniform weighting and exact cardinality are properties of the existential design witness.",
+      "reviewer": "site-review-yVAj4oc95TcrjbDIqSemoh-VZUU4qGH_hjdCfqNyU-E",
+      "scope": "The manuscript retains both directions of Conjecture 4.8. The separately numbered subgroup assertion in Conjecture 4.9 quantifies over individual designs in arbitrary dimensions and uses the overlap condition of Equation 25.",
+      "source_statement": "The manuscript states the biconditional from Conjecture 4.8 on page 15 of the fixed paper. The opening paragraph of Section 5 on page 16 expressly asks for a proof of that conjecture."
+    },
+    "dependencies": "The correspondence uses the original definitions, the first-coordinate normalization in Example 2.6, Equation 5, and the redundancy of the design hypothesis in footnote six. The Lean input imports Mathlib for complex norms, angles, finite sets and additive subgroups.",
+    "domains": "Coordinates of unit vectors range over the complex numbers and their squared norms are real. Each angle is taken modulo a full turn. The design side uses a finite set of normalized phase tuples and additive subgroups of the coordinatewise angle group.",
+    "nonvacuity": "The dimension filter includes six. A positive dimension forces positive required design cardinality, and the multiset condition imposes vanishing as well as normalization once there are two different phase indices.",
+    "preparer": "site-publication-8124460cfc855b6156d84ccc504de5c2dea4e55d",
+    "reviewer": "site-review-yVAj4oc95TcrjbDIqSemoh-VZUU4qGH_hjdCfqNyU-E",
+    "source_sha256": "ce195a69718642e2ad9d63f734a8248e972ef3658648f9171fc6fac348e999c1",
+    "target_digest": "252aa9cdbda1d50c622ac6dc95178c929827afc2eeba4a6415692daca47a862b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph T. Iosue",
+      "T. C. Mooney",
+      "Adam Ehrenberg",
+      "Alexey V. Gorshkov"
+    ],
+    "locator": "Section Four, subsection Three, Conjecture Four dot Eight, page Fifteen. Section Five, the opening paragraph on complete sets of mutually unbiased bases, page Sixteen.",
+    "path": "README.md",
+    "prior_credit": "Iosue, Mooney, Ehrenberg and Gorshkov posed this conjecture as a modification of Huangjun Zhu’s conjecture about quantum state designs. The preceding correspondence with an overlap condition is credited to Iosue, Sharma, Gullans and Albert.",
+    "revision": "8124460cfc855b6156d84ccc504de5c2dea4e55d",
+    "sha256": "ce195a69718642e2ad9d63f734a8248e972ef3658648f9171fc6fac348e999c1"
+  },
+  "source_digest": "ce195a69718642e2ad9d63f734a8248e972ef3658648f9171fc6fac348e999c1",
+  "sources": {
+    "README.md": {
+      "sha256": "ce195a69718642e2ad9d63f734a8248e972ef3658648f9171fc6fac348e999c1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (hd : 0 < d),\n    (¬ ∃ p k : ℕ, Nat.Prime p ∧ 0 < k ∧ d = p ^ k) →\n    let completeMubs : Prop :=\n      ∃ vectors : Fin (d * (d + 1)) → Fin d → ℂ,\n        (∀ a, Finset.univ.sum (fun j : Fin d => Complex.normSq (vectors a j)) = 1) ∧\n        (∀ a b, a ≠ b →\n          let overlap : ℝ := Complex.normSq\n            (Finset.univ.sum fun j : Fin d => star (vectors a j) * vectors b j)\n          overlap ≠ 1 ∧ (overlap = 0 ∨ overlap = 1 / (d : ℝ)))\n    let nonSubgroupDesign : Prop :=\n      ∃ X : Finset (Fin d → Real.Angle),\n        X.card = d ^ 2 ∧\n        (∀ x ∈ X, x ⟨0, hd⟩ = 0) ∧\n        (∀ a₁ a₂ b₁ b₂ : Fin d,\n          let moment : ℂ := X.sum fun x =>\n            (Real.Angle.toCircle (x a₁ + x a₂ - x b₁ - x b₂) : ℂ)\n          let matching : Prop := (a₁ = b₁ ∧ a₂ = b₂) ∨ (a₁ = b₂ ∧ a₂ = b₁)\n          (matching → moment = (X.card : ℂ)) ∧ (¬ matching → moment = 0)) ∧\n        ¬ ∃ H : AddSubgroup (Fin d → Real.Angle),\n          (H : Set (Fin d → Real.Angle)) = (X : Set (Fin d → Real.Angle))\n    completeMubs ↔ nonSubgroupDesign\n",
+    "state": "preparing",
+    "target_digest": "252aa9cdbda1d50c622ac6dc95178c929827afc2eeba4a6415692daca47a862b"
+  },
+  "target_id": "proposition"
+}

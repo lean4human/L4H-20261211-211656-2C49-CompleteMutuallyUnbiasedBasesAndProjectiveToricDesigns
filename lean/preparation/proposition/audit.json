@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint zero is excluded. One is allowed because a prime to a strictly positive integral power is at least two.",
+      "clause": "dimension",
+      "conclusion": "The implication after the dimension filter has the complete two-sided existence statement as its consequent.",
+      "definitions": "The excluded common case has a natural prime base, a strictly positive natural exponent, and an equality identifying its power with the dimension.",
+      "dependencies": "The filter uses the ordinary prime power convention made explicit in the manuscript and the Mathlib predicate for primes in the naturals.",
+      "hypotheses": "The hypothesis is the negation of the existence of such a prime base and exponent. The positivity proof provides the first phase coordinate.",
+      "nonvacuity": "The dimension six is positive and is not a prime power, so the quantified assertion has dimensions at which its equivalence is required.",
+      "quantifiers": "The outer binders range over every natural number dimension and every witness of its positivity. Both existences are tested at that same dimension.",
+      "scope_and_credit": "The dimension restriction is from the numbered conjecture on page 15 by Iosue, Mooney, Ehrenberg, and Gorshkov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one any unit representatives have overlap one. The explicit inequality correctly rules out using two labels for the sole projective line.",
+      "clause": "complete-mubs",
+      "conclusion": "Enumerating a finite set of distinct projective lines gives such unit representatives. Conversely, the witnesses determine a set of distinct lines with the prescribed size and overlaps.",
+      "definitions": "The sum of squared coordinate norms normalizes each chosen vector. The conjugated coordinate sum is the Hermitian inner product, and its squared norm is the projective overlap.",
+      "dependencies": "For normalized complex vectors, equality in Cauchy Schwarz identifies overlap one with equality of their lines. Footnote six makes the uniform quantum state design requirement redundant given the size and overlaps.",
+      "hypotheses": "Every pair of distinct labels has an overlap of zero or the reciprocal dimension. The separate exclusion of overlap one makes the represented lines distinct.",
+      "nonvacuity": "In dimension greater than one both permitted overlap values are strictly below one, and unit vectors exist in every allowed positive dimension.",
+      "quantifiers": "Lean chooses one family indexed by the required number of lines, imposes the unit condition on every representative, and checks every distinct pair of labels.",
+      "scope_and_credit": "Definition 4.3 and its footnote give the paper’s formulation. This clause concerns overlaps of complete MUB representatives. Equation 25 concerns phase-design points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one this normalization selects just the zero tuple. The coordinate exists because the target has a positive dimension hypothesis.",
+      "clause": "projective-torus",
+      "conclusion": "The selected representatives carry coordinatewise addition and identify the projective torus with the subgroup of tuples whose first angle is zero.",
+      "definitions": "The angular coordinate group is the reals modulo a full turn. Subtracting the first angle in every coordinate selects a representative of the quotient by the diagonal.",
+      "dependencies": "Definition 2.4 gives the diagonal quotient, and the first-coordinate normalization is used in Example 2.6 and the derivation of Equation 5.",
+      "hypotheses": "The dimension is positive, so the first coordinate exists. The normalization constrains that coordinate in every tuple of the selected point set.",
+      "nonvacuity": "At dimensions of at least two, all remaining angles vary freely and the representative group is infinite.",
+      "quantifiers": "The normalization condition applies to every point of the finite design witness. Each class has exactly one normalized representative.",
+      "scope_and_credit": "The original paper uses these normalized representatives. The zero first coordinate does not require the zero tuple to belong to the design.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two permutations of the second pair exhaust multiset equality even with repetitions. With a single coordinate all four indices match and only the normalization branch applies.",
+      "clause": "design-moments",
+      "conclusion": "The normalized average is one when the two index pairs have the same multiset and zero otherwise. Lean compares its unnormalized sum to the cardinality and zero, respectively.",
+      "definitions": "The character is the exponential of the sum of the two positive angles minus the two negative angles, multiplied in the exponent by the imaginary unit. Lean uses the circle map to express that complex character.",
+      "dependencies": "Definition 2.5 and Equation 5 give the Haar comparison and multiset criterion. Supplying uniform weights and taking strength two yields the exact displayed average.",
+      "hypotheses": "The design is uniformly weighted. Positivity of the required cardinality makes the normalized average meaningful, and Lean expresses the same equality after multiplication by the cardinality.",
+      "nonvacuity": "As soon as two coordinates exist, one can choose four indices that give a mismatch. The target therefore enforces a genuine zero-moment test.",
+      "quantifiers": "The four indices range independently over all coordinates, so either pair may include a repeated index and all match and mismatch cases are tested.",
+      "scope_and_credit": "These are the design moments in the paper. The distinct-point overlap of Equation 25 belongs to a different requirement and does not appear here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one the sole possible one-point support is the trivial subgroup, which the final conjunct excludes.",
+      "clause": "design-size-and-subgroup",
+      "conclusion": "A support consisting of normalized tuples is a subgroup of the full tuple group exactly when it is a subgroup of the normalized tuple group, so Lean tests the correct subgroup property.",
+      "definitions": "A finite set represents distinct phase classes after normalization. Its cardinality is their number, and equality of carriers expresses setwise subgroup status.",
+      "dependencies": "The normalized slice is closed under addition, negation and zero. The quotient isomorphism preserves point cardinality and subgroup status.",
+      "hypotheses": "The witness has exactly the square of the dimension many points and satisfies the equal-weight moments. The requirement on its subgroup status applies to the very same witness.",
+      "nonvacuity": "The ambient projective torus has infinitely many points for dimensions at least two. The restriction on subgroup status is a substantive requirement on the finite support.",
+      "quantifiers": "The right side asks for one finite set of phase tuples. The last condition denies equality of its support with the carrier of any additive subgroup.",
+      "scope_and_credit": "The existence, uniform weight, exact size and subgroup restriction all occur in the original authors’ Conjecture 4.8 on page 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one gives two false existence assertions. The general equivalence remains substantive in dimensions such as six.",
+      "clause": "equivalence",
+      "conclusion": "The Lean biconditional requires both implications between these existence statements. A full proof must justify both, while a disproof must rule out the biconditional.",
+      "definitions": "The two local propositions express existence of a complete set of mutually unbiased bases and existence of a non-subgroup equal-weight toric design of the stated size.",
+      "dependencies": "Theorem 4.4 has an additional overlap condition on the design used to obtain bases. The result cited for Conjecture 4.9 supplies a counterexample in a prime-power dimension.",
+      "hypotheses": "The dimension filter applies to both directions. The right-hand side imposes exactly the toric design conditions, cardinality and failure of subgroup status.",
+      "nonvacuity": "For dimension six the named cyclic construction and a translate supply the right-side witness in the fixed evidence. The six-dimensional instance still asks for a complete set of MUBs.",
+      "quantifiers": "At every allowed dimension, each direction has its own existential witness on the corresponding side. No direction quantifies over all concrete designs.",
+      "scope_and_credit": "The four authors explicitly pose the biconditional in Conjecture 4.8 and ask for a proof in Section 5. Zhu’s earlier conjecture motivated it and has a different statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f82f65fb3db95ee1b6ce50c05a079e65091aa567b069d76e827e01076457d3c7",
+  "repository": "lean4human/L4H-20261211-211656-2C49-CompleteMutuallyUnbiasedBasesAndProjectiveToricDesigns",
+  "reviewer_operation": "site-review-yVAj4oc95TcrjbDIqSemoh-VZUU4qGH_hjdCfqNyU-E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review accounts for the positive non-prime-power dimension, both existential witnesses, every defining property of the complete bases and the phase design, exact cardinalities, failure of subgroup status, and both implication directions. The parsed publication and the frozen manuscript agree, and their clauses are grounded in Conjecture 4.8, Definitions 2.4, 2.5 and 4.3, Equation 5 and footnote six of the fixed paper. The later six-dimensional nonexistence question and the subgroup conjecture with the separate overlap condition have distinct source statements.",
+  "source_digest": "ce195a69718642e2ad9d63f734a8248e972ef3658648f9171fc6fac348e999c1",
+  "target_id": "proposition"
+}
