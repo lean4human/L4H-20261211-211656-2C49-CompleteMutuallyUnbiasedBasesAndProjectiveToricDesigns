@@ -24,6 +24,30 @@
           "value": "这个等价关系一旦成立，便可通过判断射影环面中有限等权设计的存在性，判定非素数幂维数中是否有完备互无偏基。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded and positive prime powers are outside the antecedent. In dimension one the two required distinct projective lines cannot occur, and the required one-point design has only the identity as its support, so both existence assertions fail. The moment test allows repeated indices.",
+        "correspondence": {
+          "conclusion": "For each allowed dimension, a complete set of mutually unbiased bases exists if and only if an equal-weight toric design of strength two with exactly the square of the dimension many points exists and its support fails to be a subgroup.",
+          "correspondence": "Unit vectors represent the complex lines. First-coordinate-zero angle tuples represent the projective phase classes by a group isomorphism, and cardinality times the normalized Haar moment gives the finite sum in Lean.",
+          "definitions": "Definition 4.3 and footnote six identify complete MUBs with a family of distinct lines of the given size and overlap values. Definitions 2.4 and 2.5 and Equation 5 fix the quotient torus and its normalized character moments.",
+          "hypotheses": "The dimension is a positive natural number excluded when it is the positive integral power of a prime. Uniform weighting and exact cardinality are properties of the existential design witness.",
+          "reviewer": "site-review-yVAj4oc95TcrjbDIqSemoh-VZUU4qGH_hjdCfqNyU-E",
+          "scope": "The manuscript retains both directions of Conjecture 4.8. The separately numbered subgroup assertion in Conjecture 4.9 quantifies over individual designs in arbitrary dimensions and uses the overlap condition of Equation 25.",
+          "source_statement": "The manuscript states the biconditional from Conjecture 4.8 on page 15 of the fixed paper. The opening paragraph of Section 5 on page 16 expressly asks for a proof of that conjecture."
+        },
+        "dependencies": "The correspondence uses the original definitions, the first-coordinate normalization in Example 2.6, Equation 5, and the redundancy of the design hypothesis in footnote six. The Lean input imports Mathlib for complex norms, angles, finite sets and additive subgroups.",
+        "domains": "Coordinates of unit vectors range over the complex numbers and their squared norms are real. Each angle is taken modulo a full turn. The design side uses a finite set of normalized phase tuples and additive subgroups of the coordinatewise angle group.",
+        "evidence": {
+          "audit_sha256": "98bb95500bf5a3e7ff5c873cd4e3a4949bbfc007713c1b07b798677e42649499",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f82f65fb3db95ee1b6ce50c05a079e65091aa567b069d76e827e01076457d3c7"
+        },
+        "nonvacuity": "The dimension filter includes six. A positive dimension forces positive required design cardinality, and the multiset condition imposes vanishing as well as normalization once there are two different phase indices.",
+        "preparer": "site-publication-8124460cfc855b6156d84ccc504de5c2dea4e55d",
+        "reviewer": "site-review-yVAj4oc95TcrjbDIqSemoh-VZUU4qGH_hjdCfqNyU-E",
+        "source_sha256": "ce195a69718642e2ad9d63f734a8248e972ef3658648f9171fc6fac348e999c1",
+        "target_digest": "252aa9cdbda1d50c622ac6dc95178c929827afc2eeba4a6415692daca47a862b"
+      },
       "source": {
         "authors": [
           "Joseph T. Iosue",
@@ -37,7 +61,7 @@
         "revision": "8124460cfc855b6156d84ccc504de5c2dea4e55d",
         "sha256": "ce195a69718642e2ad9d63f734a8248e972ef3658648f9171fc6fac348e999c1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "252aa9cdbda1d50c622ac6dc95178c929827afc2eeba4a6415692daca47a862b"
     }
   }
