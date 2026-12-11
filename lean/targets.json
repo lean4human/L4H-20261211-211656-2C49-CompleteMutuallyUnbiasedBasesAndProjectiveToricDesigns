@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-211656-2C49-CompleteMutuallyUnbiasedBasesAndProjectiveToricDesigns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$ that is not a prime power, a complete set of mutually unbiased bases in $\\mathbb{C}^{d}$ exists if and only if there exists a uniformly weighted projective toric $2$-design $X$ in $P(\\mathbb{T}^{d})$ with $|X|=d^2$ such that $X$ is not a subgroup of $P(\\mathbb{T}^{d})$.",
+          "title": "Complete sets of mutually unbiased bases and projective toric designs outside prime-power dimensions",
+          "value": "The equivalence would let the existence of a complete set of mutually unbiased bases outside prime-power dimensions be decided through the existence of a finite equal-weight design in the projective torus."
+        },
+        "zh": {
+          "statement": "对每个不是素数幂的正整数 $d$，$\\mathbb{C}^{d}$ 中存在一套完备互无偏基，当且仅当 $P(\\mathbb{T}^{d})$ 中存在等权射影环面 $2$-设计 $X$，满足 $|X|=d^2$，且 $X$ 不是 $P(\\mathbb{T}^{d})$ 的子群。",
+          "title": "非素数幂维数中的完备互无偏基与射影环面设计",
+          "value": "这个等价关系一旦成立，便可通过判断射影环面中有限等权设计的存在性，判定非素数幂维数中是否有完备互无偏基。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joseph T. Iosue",
+          "T. C. Mooney",
+          "Adam Ehrenberg",
+          "Alexey V. Gorshkov"
+        ],
+        "locator": "Section Four, subsection Three, Conjecture Four dot Eight, page Fifteen. Section Five, the opening paragraph on complete sets of mutually unbiased bases, page Sixteen.",
+        "path": "README.md",
+        "prior_credit": "Iosue, Mooney, Ehrenberg and Gorshkov posed this conjecture as a modification of Huangjun Zhu’s conjecture about quantum state designs. The preceding correspondence with an overlap condition is credited to Iosue, Sharma, Gullans and Albert.",
+        "revision": "8124460cfc855b6156d84ccc504de5c2dea4e55d",
+        "sha256": "ce195a69718642e2ad9d63f734a8248e972ef3658648f9171fc6fac348e999c1"
+      },
+      "state": "preparing",
+      "target_digest": "252aa9cdbda1d50c622ac6dc95178c929827afc2eeba4a6415692daca47a862b"
+    }
+  }
 }
